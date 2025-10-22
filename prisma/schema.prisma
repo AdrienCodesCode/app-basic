@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Owner {
+  id        BigInt   @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  dogs      Dog[]
+  createdAt DateTime @default(now())
+}
+
+model Dog {
+  id        BigInt    @id @default(autoincrement())
+  name      String
+  breed     String?
+  owner     Owner     @relation(fields: [ownerId], references: [id])
+  ownerId   BigInt
+  bookings  Booking[]
+  createdAt DateTime  @default(now())
+}
+
+model Booking {
+  id        BigInt   @id @default(autoincrement())
+  dog       Dog      @relation(fields: [dogId], references: [id])
+  dogId     BigInt
+  startDate DateTime
+  endDate   DateTime
+  notes     String?
+  createdAt DateTime @default(now())
+}

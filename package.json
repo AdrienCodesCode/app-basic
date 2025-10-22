@@ -1,0 +1,29 @@
+{
+  "name": "app-boilerplate-basic",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "node --watch app.js",
+    "seed": "node db/populatedb.js",
+    "reset-db": "dropdb top_users && createdb top_users && npm run seed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "6.17.1",
+    "dotenv": "17.2.3",
+    "ejs": "3.1.10",
+    "express": "5.1.0",
+    "express-validator": "7.2.1",
+    "morgan": "1.10.1",
+    "pg": "8.16.3"
+  },
+  "devDependencies": {
+    "prisma": "6.17.1"
+  }
+}
